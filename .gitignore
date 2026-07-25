@@ -3,25 +3,44 @@ __pycache__/
 *.py[cod]
 *.sqlite3
 *.log
+*.egg-info/
+dist/
+build/
+*.so
+*$py.class
 
 # Virtual environments
 .venv/
 venv/
 env/
+build-env/
 
 # Django
 *.sqlite3
 .env
 .env.*
 !.env.example
+staticfiles/
 
 # Node / frontend
 node_modules/
+frontend/dist/
 dist/
 .vite/
+npm-debug.log
+yarn-error.log
+
+# Vercel
+.vercel
+.env.production.local
 
 # OS/editor noise
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+*.swp
+*.swo
+*~
+.history/
+*.code-workspace
