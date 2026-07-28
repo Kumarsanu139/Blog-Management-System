@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: blog-management-backend
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        fromDatabase:
+          name: blog_db
+          property: host
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blog_db
+    
+  - type: postgresql
+    name: blog_db
+    version: "15"
+    plan: free
+    initializer:
+      source: backend/manage.py
